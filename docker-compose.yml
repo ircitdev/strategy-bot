@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: strategy_bot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  bot:
+    build: .
+    environment:
+      # Database
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/strategy_bot
+      
+      # Bot settings (заменить на реальные значения)
+      - TELEGRAM_BOT_TOKEN=YOUR_BOT_TOKEN
+      - OPENAI_API_KEY=YOUR_OPENAI_KEY
+      - GROUP_CHAT_ID=YOUR_GROUP_CHAT_ID
+      
+      # Прокси (опционально)
+      - PROXY_URL=http://user181699:0bw3ni@212.116.242.70:5603
+    volumes:
+      - ./out:/app/out
+      - ./templates:/app/templates
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0;
+            margin: -20px -20px 30px -20px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .meta-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 30px;
+        }
+        
+        .meta-info h3 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .meta-info .icon {
+            margin-right: 10px;
+            font-size: 1.3em;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-header {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .section-header .icon {
+            margin-right: 12px;
+            font-size: 1.2em;
+        }
+        
+        .analysis-status {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .analysis-text {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #6c757d;
+            font-style: italic;
+            line-height: 1.8;
+        }
+        
+        .goal-category {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+        
+        .goal-category:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .goal-category h4 {
+            color: #495057;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .goal-category .category-icon {
+            margin-right: 10px;
+            font-size: 1.3em;
+        }
+        
+        .goal-text {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        
+        .goal-analysis {
+            background: #e9ecef;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.95em;
+            color: #6c757d;
+            font-style: italic;
+        }
+        
+        .swot-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .swot-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .swot-strengths {
+            border-left: 4px solid #28a745;
+        }
+        
+        .swot-weaknesses {
+            border-left: 4px solid #dc3545;
+        }
+        
+        .swot-opportunities {
+            border-left: 4px solid #17a2b8;
+        }
+        
+        .swot-threats {
+            border-left: 4px solid #ffc107;
+        }
+        
+        .swot-item h4 {
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .swot-item .swot-icon {
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+        
+        .current-state {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .score-label {
+            font-weight: 500;
+        }
+        
+        .score-value {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #667eea;
+        }
+        
+        .score-bar {
+            font-family: monospace;
+            font-size: 1.2em;
+            margin-left: 10px;
+        }
+        
+        .recommendations {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .recommendations h3 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .recommendations p {
+            line-height: 1.8;
+        }
+        
+        .success-criteria {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: #2c3e50;
+        }
+        
+        .mindmap-section {
+            text-align: center;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .mindmap-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .swot-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @page {
+            size: A4;
+            margin: 1cm;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .container {
+                box-shadow: none;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{ title }}</h1>
+            <div class="subtitle">Индивидуальный план развития</div>
+        </div>
+        
+        <div class="meta-info">
+            <h3><span class="icon">👤</span>Личная информация</h3>
+            <div>{{ meta_info|safe }}</div>
+        </div>
+        
+        {% if analysis %}
+            <!-- Dreams vs Values Analysis -->
+            {% if analysis.dreams_values_analysis %}
+            <div class="section">
+                <div class="section-header">
+                    <span class="icon">🎯</span>
+                    Анализ мечты и ценности
+                </div>
+                
+                <div class="analysis-status {{ 'status-success' if analysis.dreams_values_analysis.has_alignment else 'status-warning' }}">
+                    {{ '✅ СОВПАДАЮТ' if analysis.dreams_values_analysis.has_alignment else '⚠️ НЕТ СОВПАДЕНИЙ' }}
+                </div>
+                
+                <div class="analysis-text">
+                    {{ analysis.dreams_values_analysis.analysis }}
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Goals Analysis -->
+            {% if analysis.goals_analysis %}
+            <div class="section">
+                <div class="section-header">
+                    <span class="icon">🚀</span>
+                    Анализ целей по категориям
+                </div>
+                
+                {% for goal_key, goal_data in analysis.goals_analysis.items() %}
+                    {% if goal_data.text.strip() %}
+                    <div class="goal-category">
+                        <h4>
+                            {% set categories = {
+                                'career': '💼 Карьера и бизнес',
+                                'family': '👨‍👩‍👧‍👦 Семья',
+                                'relationships': '🤝 Отношения',
+                                'finances': '💰 Финансы',
+                                'development': '📚 Развитие',
+                                'health': '💪 Здоровье',
+                                'spirituality': '🧘 Духовность'
+                            } %}
+                            {{ categories.get(goal_data.category, '📌 Другое') }}
+                        </h4>
+                        <div class="goal-text">{{ goal_data.text }}</div>
+                        <div class="goal-analysis">{{ goal_data.analysis }}</div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- SWOT Analysis -->
+            {% if analysis.swot_analysis %}
+            <div class="section">
+                <div class="section-header">
+                    <span class="icon">📊</span>
+                    SWOT-анализ
+                </div>
+                
+                <div class="swot-grid">
+                    {% if analysis.swot_analysis.strengths %}
+                    <div class="swot-item swot-strengths">
+                        <h4><span class="swot-icon">💪</span>Сильные стороны</h4>
+                        <p>{{ analysis.swot_analysis.strengths }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    {% if analysis.swot_analysis.weaknesses %}
+                    <div class="swot-item swot-weaknesses">
+                        <h4><span class="swot-icon">⚠️</span>Слабые стороны</h4>
+                        <p>{{ analysis.swot_analysis.weaknesses }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    {% if analysis.swot_analysis.opportunities %}
+                    <div class="swot-item swot-opportunities">
+                        <h4><span class="swot-icon">🌟</span>Возможности</h4>
+                        <p>{{ analysis.swot_analysis.opportunities }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    {% if analysis.swot_analysis.threats %}
+                    <div class="swot-item swot-threats">
+                        <h4><span class="swot-icon">🚨</span>Угрозы</h4>
+                        <p>{{ analysis.swot_analysis.threats }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Current State Analysis -->
+            {% if analysis.current_state_analysis %}
+            <div class="section">
+                <div class="section-header">
+                    <span class="icon">📈</span>
+                    Текущее состояние
+                </div>
+                
+                {% if analysis.current_state_analysis.scores %}
+                <div class="current-state">
+                    <h4 style="margin-bottom: 20px;">Оценки по областям (1-10):</h4>
+                    
+                    {% set area_names = {
+                        'work': 'Работа/Карьера',
+                        'family': 'Семья',
+                        'relationships': 'Отношения',
+                        'finances': 'Финансы',
+                        'health': 'Здоровье',
+                        'development': 'Развитие'
+                    } %}
+                    
+                    {% for area, score in analysis.current_state_analysis.scores.items() %}
+                    <div class="score-item">
+                        <span class="score-label">{{ area_names.get(area, area|title) }}</span>
+                        <div style="display: flex; align-items: center;">
+                            <span class="score-value">{{ score }}/10</span>
+                            <span class="score-bar">{{ '█' * score }}{{ '░' * (10 - score) }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                <div class="analysis-text">
+                    {{ analysis.current_state_analysis.analysis }}
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Success Criteria -->
+            {% if analysis.success_criteria %}
+            <div class="section">
+                <div class="section-header">
+                    <span class="icon">🏆</span>
+                    Критерии успеха
+                </div>
+                
+                <div class="success-criteria">
+                    {{ analysis.success_criteria }}
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Recommendations -->
+            {% if analysis.recommendations %}
+            <div class="section">
+                <div class="section-header">
+                    <span class="icon">💡</span>
+                    Рекомендации
+                </div>
+                
+                <div class="recommendations">
+                    {{ analysis.recommendations }}
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Mindmap -->
+            {% if mindmap_path %}
+            <div class="section">
+                <div class="section-header">
+                    <span class="icon">🧠</span>
+                    Карта целей и стратегии
+                </div>
+                
+                <div class="mindmap-section">
+                    <h4 style="margin-bottom: 20px;">Визуализация вашей стратегии</h4>
+                    <img src="{{ mindmap_path }}" alt="Mindmap стратегии" class="mindmap-image">
+                </div>
+            </div>
+            {% endif %}
+        {% endif %}
+        
+        <div class="footer">
+            <p>🤖 Персональная стратегия сгенерирована с помощью ИИ-анализа</p>
+            <p>Дата создания: {{ creation_date }}</p>
+        </div>
+    </div>
+</body>
+</html>
